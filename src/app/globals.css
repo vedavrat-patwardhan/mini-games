@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --hue: 78;
+  --bg: oklch(0.97 0.012 var(--hue));
+  --fg: oklch(0.22 0.045 var(--hue));
+  --muted: oklch(0.48 0.035 var(--hue));
+  --card: oklch(0.995 0.009 var(--hue));
+  --border: oklch(0.88 0.02 var(--hue));
+  --accent: oklch(0.58 0.16 55);
+  --accent-fg: oklch(0.99 0.01 var(--hue));
+  --ring: oklch(0.58 0.14 55);
+}
+
+.dark {
+  --bg: oklch(0.15 0.024 var(--hue));
+  --fg: oklch(0.93 0.018 var(--hue));
+  --muted: oklch(0.62 0.04 var(--hue));
+  --card: oklch(0.19 0.028 var(--hue));
+  --border: oklch(0.32 0.04 var(--hue));
+  --accent: oklch(0.68 0.14 58);
+  --accent-fg: oklch(0.16 0.03 var(--hue));
+  --ring: oklch(0.72 0.12 58);
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-ring: var(--ring);
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
